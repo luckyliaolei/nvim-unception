@@ -83,7 +83,10 @@ function _G.unception_edit_files(
 	delete_replaced_buffer,
 	enable_flavor_text
 )
-	vim.api.nvim_exec_autocmds("User", { pattern = "UnceptionEditRequestReceived" })
+	vim.api.nvim_exec_autocmds(
+		"User",
+		{ pattern = "UnceptionEditRequestReceived", data = { open_in_new_tab = open_in_new_tab } }
+	)
 
 	-- log buffer number so that we can delete it later. We don't want a ton of
 	-- running terminal buffers in the background when we switch to a new nvim buffer.
